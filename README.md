@@ -3,7 +3,10 @@
 ## 📋 프로젝트 개요
 
 Spring Boot와 Spring Batch를 활용한 종합적인 **병원 관리 및 의료 데이터 처리** 시스템입니다.
-![시스템 메인 대시보드](docs/images/main-dashboard.png)
+![시스템 메인 대시보드](docs/images/main-<img width="1408" height="610" alt="스크린샷 2025-08-28 184007" src="https://github.com/user-attachments/assets/23aebfd5-e065-4698-93e2-3a817e84b83d" />
+<img width="1408" height="610" alt="스크린샷 2025-08-28 184007" src="https://github.com/user-attachments/assets/f644b163-3822-4297-860b-57c0231cffbd" />
+<img width="1373" height="864" alt="스크린샷 2025-08-28 184003" src="https://github.com/user-attachments/assets/019e6aad-6947-4608-922d-d0d0a0366fc1" />
+<img width="1394" height="890" alt="스크린샷 2025-08-28 183958" src="https://github.com/user-attachments/assets/8f24358f-0c4b-4b33-aada-9b6e75b83840" />
 
 ### 🎯 시스템 특징
 - 🏥 **종합 병원 관리**: 환자, 의료진, 예약, 병상을 통합 관리
