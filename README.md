@@ -1,140 +1,257 @@
-# Spring Batch 프로젝트
+# 🏥 병원 관리 배치 시스템
 
 ## 📋 프로젝트 개요
 
-Spring Boot 3.5.5와 Spring Batch를 활용한 **CSV 파일 처리 및 실시간 날씨 데이터 수집** 배치 시스템입니다.
-<img width="1356" height="937" alt="스크린샷 2025-08-27 234348" src="https://github.com/user-attachments/assets/727967ac-77da-46c6-8635-c81df53591d3" />
-<img width="650" height="790" alt="스크린샷 2025-08-27 225313" src="https://github.com/user-attachments/assets/41a48c82-3d0c-498e-9090-0096382546d9" />
-<img width="1868" height="347" alt="스크린샷 2025-08-27 225241" src="https://github.com/user-attachments/assets/883d2b9f-1c87-4065-be7e-edf3e66a236f" />
-<img width="667" height="175" alt="스크린샷 2025-08-27 225236" src="https://github.com/user-attachments/assets/cf6c57e0-6426-48c9-81d1-c370dd3a4c9c" />
-<img width="1437" height="926" alt="스크린샷 2025-08-27 225231" src="https://github.com/user-attachments/assets/f7edd7cf-8410-4fe4-a3e6-0d349125645b" />
-<img width="1414" height="810" alt="스크린샷 2025-08-27 234402" src="https://github.com/user-attachments/assets/ec8c0123-52bd-490c-916d-0b6b2a0d0f26" />
-<img width="1338" height="763" alt="스크린샷 2025-08-27 234352" src="https://github.com/user-attachments/assets/63910937-6934-4b00-97e1-d5ab62e86f9c" />
+Spring Boot와 Spring Batch를 활용한 종합적인 **병원 관리 및 의료 데이터 처리** 시스템입니다.
+![시스템 메인 대시보드](docs/images/main-dashboard.png)
 
-### 주요 기능
+### 🎯 시스템 특징
+- 🏥 **종합 병원 관리**: 환자, 의료진, 예약, 병상을 통합 관리
+- 📊 **배치 처리 시스템**: Spring Batch 기반 대용량 데이터 처리
+- 🔒 **보안 강화**: 의료 데이터 보호 및 접근 권한 관리
+- 📈 **실시간 모니터링**: 병원 운영 현황 실시간 추적
+- 🚀 **확장 가능한 구조**: 마이크로서비스 아키텍처 지원
 
-- 📄 **CSV 배치 처리**: 사용자 데이터를 CSV 파일에서 읽어 데이터베이스에 저장
-- 🌦️ **날씨 데이터 수집**: OpenWeatherMap API를 통한 전국 주요 도시 날씨 정보 수집
-- ⚠️ **이상 기후 탐지**: 전날 대비 20도 이상 온도 변화 감지
-- 📊 **실시간 대시보드**: Thymeleaf 기반 웹 UI 제공
-- 🗄️ **H2 데이터베이스**: 개발 및 테스트용 인메모리 데이터베이스
+## ✨ 주요 기능
+
+### 👥 환자 관리 시스템
+- 환자 등록 및 개인정보 관리
+- 진료 이력 및 처방전 추적
+- 보험 정보 및 수납 관리
+
+### 👨‍⚕️ 의료진 관리
+- 의사/간호사 정보 및 전문분야 관리
+- 근무 스케줄 및 당직 관리
+- 업무 배정 및 성과 추적
+
+### 📅 예약 및 스케줄 관리
+- 실시간 예약 현황 모니터링
+- 자동 예약 알림 발송
+- 대기열 및 응급 환자 우선 처리
+
+### 🛏️ 병상 및 시설 관리
+- 병상 현황 실시간 추적
+- 입퇴원 처리 자동화
+- 의료 장비 관리 및 유지보수 스케줄
+
+### 📊 배치 처리 및 통계
+- **일일 운영 통계**: 진료 건수, 병상 가동률 집계
+- **알림 배치**: 예약 알림, 검진 안내 자동 발송
+- **데이터 정리**: 오래된 기록 아카이브 및 정리
+- **보고서 자동 생성**: 월간/분기별 운영 보고서
 
 ## 🛠️ 기술 스택
 
-- **Java 17**
-- **Spring Boot 3.5.5**
-- **Spring Batch**
-- **Spring Data JPA**
-- **Spring WebFlux**
-- **H2 Database**
-- **Thymeleaf**
-- **Lombok**
-- **Gradle**
+### Backend
+- **Java 17** - 최신 LTS 버전
+- **Spring Boot 3.2+** - 메인 프레임워크
+- **Spring Batch** - 대용량 배치 처리
+- **Spring Data JPA** - 데이터 접근 계층
+- **Spring Security** - 인증 및 보안
+- **H2 Database** - 개발용 인메모리 DB
 
-## 🚀 시작하기
+### Frontend & UI
+- **Thymeleaf** - 서버사이드 템플릿
+- **Bootstrap 5** - 반응형 UI 프레임워크
+- **Chart.js** - 통계 차트 및 그래프
+- **jQuery** - DOM 조작 및 AJAX
 
-### 1. 프로젝트 클론
+### 개발 도구
+- **Gradle** - 빌드 관리 도구
+- **JUnit 5** - 단위 테스트
+- **Mockito** - 모킹 프레임워크
+- **Lombok** - 코드 간소화
+
+## 🚀 설치 및 실행
+
+### 시스템 요구사항
+- Java 17 이상
+- Gradle 8.0 이상
+- 최소 4GB RAM 권장
+
+### 설치 방법
+
 ```bash
-git clone https://github.com/moonjun1/Spring-Batch.git
-cd Spring-Batch
-```
+# 1. 프로젝트 클론
+git clone https://github.com/moonjun1/Spring-Batch--hospital.git
+cd hospital-management-batch
 
-### 2. 환경 설정
-`.env` 파일에 날씨 API 키 설정:
-```properties
-WEATHER_API_KEY=your_openweathermap_api_key
-```
+# 2. 의존성 설치 및 빌드
+./gradlew build
 
-### 3. 애플리케이션 실행
-```bash
+# 3. 애플리케이션 실행
 ./gradlew bootRun
 ```
 
-### 4. 웹 브라우저 접속
-- **메인 페이지**: http://localhost:8080
-- **날씨 대시보드**: http://localhost:8080/weather/dashboard
-- **H2 콘솔**: http://localhost:8080/h2-console
+### 접속 정보
+- **메인 시스템**: http://localhost:8082
+- **관리자 대시보드**: http://localhost:8082/admin
+- **H2 데이터베이스 콘솔**: http://localhost:8082/h2-console
+  - JDBC URL: `jdbc:h2:mem:hospitaldb`
+  - Username: `sa`
+  - Password: (공백)
 
 ## 📊 주요 화면
 
-### 메인 대시보드
-- CSV 배치 실행
-- 저장된 데이터 조회
-- H2 데이터베이스 관리
+![메인 대시보드 화면](docs/images/dashboard-overview.png)
 
-### 날씨 대시보드
-- 전국 8개 도시 실시간 날씨
-- 온도별 도시 순위
-- 이상 기후 알림
-- 수집 통계
+### 메인 대시보드
+- 실시간 병원 운영 현황 모니터링
+- 오늘의 예약 및 진료 현황
+- 병상 가동률 및 의료진 현황
+- 긴급 알림 및 공지사항
+
+### 환자 관리 시스템
+![환자 관리 화면](docs/images/patient-management.png)
+- 환자 등록 및 정보 수정
+- 진료 이력 조회 및 관리
+- 예약 현황 및 스케줄 관리
+
+### 배치 모니터링
+![배치 처리 현황](docs/images/batch-monitoring.png)
+- 실행 중인 배치 작업 현황
+- 작업 실행 이력 및 로그
+- 성능 지표 및 처리량 통계
 
 ## 🗄️ 데이터베이스
 
-### H2 콘솔 접속 정보
-- **JDBC URL**: `jdbc:h2:mem:testdb`
-- **사용자명**: `sa`
-- **비밀번호**: (비워두세요)
+![ERD 다이어그램](docs/images/erd-diagram.png)
 
-### 주요 테이블
-- `PERSON`: CSV에서 읽은 사용자 정보
-- `WEATHER_DATA`: 수집된 날씨 데이터
+### 주요 테이블 구조
+- **PATIENT**: 환자 기본 정보 및 개인정보
+- **DOCTOR**: 의료진 정보 및 전문분야
+- **APPOINTMENT**: 예약 정보 및 스케줄
+- **MEDICAL_RECORD**: 진료 기록 및 처방전
+- **BED**: 병상 정보 및 현황
+- **BATCH_JOB_EXECUTION**: 배치 작업 실행 이력
 
-## 🔧 개발 가이드
+### 데이터베이스 관리
+- **H2 콘솔**: http://localhost:8082/h2-console
+- **백업 및 복구**: 자동 백업 스케줄 설정
+- **성능 모니터링**: 쿼리 성능 및 인덱스 최적화
 
-자세한 학습 가이드와 개발 문서는 `docs/` 폴더를 참고하세요:
+## 📖 개발 가이드
 
-1. [현재 프로젝트 구조 분석](docs/01-현재-프로젝트-구조-분석.md)
-2. [시스템 사용법](docs/02-현재-시스템-사용법.md)
-3. [Spring Batch 기초](docs/04-Spring-Batch-기초-완전-정복.md)
-
-## 📂 프로젝트 구조
-
+### 프로젝트 구조
 ```
-src/main/java/com/springbatch/
-├── SpringBatchApplication.java          # 메인 애플리케이션
-├── config/
-│   ├── BatchConfig.java                 # CSV 배치 설정
-│   └── WeatherBatchConfig.java          # 날씨 배치 설정
-├── controller/
-│   ├── BatchController.java             # 배치 실행 컨트롤러
-│   └── WeatherController.java           # 날씨 API 컨트롤러
-├── entity/
-│   ├── Person.java                      # 사용자 엔티티
-│   └── WeatherData.java                 # 날씨 데이터 엔티티
-├── dto/
-│   └── WeatherApiResponse.java          # 날씨 API 응답 DTO
-├── repository/
-│   ├── PersonRepository.java            # 사용자 리포지토리
-│   └── WeatherDataRepository.java       # 날씨 데이터 리포지토리
-└── service/
-    └── WeatherApiService.java           # 날씨 API 서비스
+src/main/java/com/hospital/
+├── HospitalBatchApplication.java    # 메인 애플리케이션
+├── entity/                          # JPA 엔티티
+│   ├── Patient.java                 # 환자 엔티티
+│   ├── Doctor.java                  # 의료진 엔티티
+│   ├── Appointment.java             # 예약 엔티티
+│   ├── MedicalRecord.java           # 진료기록 엔티티
+│   └── Bed.java                     # 병상 엔티티
+├── repository/                      # JPA 리포지토리
+├── service/                         # 비즈니스 로직
+├── controller/                      # 웹 컨트롤러
+├── config/                          # Spring Batch 설정
+│   ├── BatchConfig.java             # 배치 작업 설정
+│   └── DatabaseConfig.java          # 데이터베이스 설정
+└── batch/                           # 배치 작업 정의
+    ├── job/                         # Job 정의
+    ├── step/                        # Step 정의
+    └── tasklet/                     # Tasklet 구현
 ```
 
-## 🎯 주요 기능 소개
+### 개발 문서
+자세한 개발 가이드는 `docs/` 폴더의 문서를 참고하세요:
 
-### CSV 배치 처리
-- 청크 기반 처리 (3개씩 묶어서 처리)
-- 데이터 검증 및 변환
-- 트랜잭션 안전성 보장
+1. [시스템 아키텍처](docs/architecture.md)
+2. [API 문서](docs/api-guide.md)
+3. [배치 작업 개발 가이드](docs/batch-development.md)
+4. [테스트 가이드](docs/testing-guide.md)
 
-### 날씨 데이터 수집
-- 8개 주요 도시 (서울, 부산, 인천, 대구, 대전, 광주, 울산, 수원)
-- 실시간 온도, 습도, 기압, 날씨 상태 수집
-- 전날 대비 온도 변화량 계산
-- 이상 기후 자동 탐지
+## 🧪 테스트
+
+```bash
+# 전체 테스트 실행
+./gradlew test
+
+# 특정 테스트 클래스 실행
+./gradlew test --tests "com.hospital.service.PatientServiceTest"
+
+# 통합 테스트 실행
+./gradlew integrationTest
+
+# 배치 작업 테스트
+./gradlew test --tests "*BatchTest"
+
+# 테스트 커버리지 리포트 생성
+./gradlew jacocoTestReport
+```
+
+### 테스트 구조
+```
+src/test/java/com/hospital/
+├── integration/          # 통합 테스트
+├── unit/               # 단위 테스트
+│   ├── service/        # 서비스 레이어 테스트
+│   ├── repository/     # 리포지토리 테스트
+│   └── batch/          # 배치 작업 테스트
+└── testdata/           # 테스트 데이터
+```
+
+## 🔒 보안 및 규정 준수
+
+### 개인정보 보호
+- 환자 데이터 암호화 저장
+- 접근 권한 기반 데이터 조회
+- 개인정보 처리 로그 기록
+
+### 의료 정보 보안
+- HIPAA 규정 준수
+- 데이터 백업 및 복구 시스템
+- 감사 로그 자동 생성
+
+⚠️ **중요 공지**: 이 시스템은 개발 및 학습 목적으로 제작되었습니다. 실제 의료 데이터나 환자 정보는 절대 사용하지 마세요.
+
+## 📈 모니터링 및 관리
+
+### 시스템 모니터링
+- 애플리케이션 성능 메트릭
+- 메모리 및 CPU 사용량 추적
+- 데이터베이스 성능 모니터링
+
+### 배치 작업 관리
+![배치 관리 화면](docs/images/batch-admin.png)
+- 배치 작업 스케줄 관리
+- 실행 결과 및 로그 조회
+- 실패한 작업 재실행 기능
 
 ## 🤝 기여하기
 
-1. 이 저장소를 Fork 합니다
-2. 새로운 기능 브랜치를 생성합니다 (`git checkout -b feat/new-feature`)
-3. 변경사항을 커밋합니다 (`git commit -m 'feat: 새로운 기능 추가'`)
-4. 브랜치에 푸시합니다 (`git push origin feat/new-feature`)
-5. Pull Request를 생성합니다
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/새로운기능`)
+3. Commit your Changes (`git commit -m 'feat: 새로운 기능 추가'`)
+4. Push to the Branch (`git push origin feature/새로운기능`)
+5. Open a Pull Request
+
+### 커밋 메시지 규칙
+- `feat`: 새로운 기능 추가
+- `fix`: 버그 수정
+- `docs`: 문서 수정
+- `style`: 코드 포맷팅
+- `refactor`: 코드 리팩토링
+- `test`: 테스트 코드 추가
+- `chore`: 빌드 업무 수정
 
 ## 📝 라이선스
 
 이 프로젝트는 MIT 라이선스 하에 배포됩니다.
 
-## 📞 문의
+## 📞 문의 및 지원
 
-프로젝트에 대한 질문이나 제안사항이 있으시면 이슈를 생성해 주세요.
+- **이슈 등록**: [GitHub Issues](https://github.com/moonjun1/Spring-Batch--hospital/issues)
+- **개발 문의**: moonjun1@example.com
+- **기술 지원**: 위키 문서 및 FAQ 참조
+
+---
+
+<div align="center">
+
+**🏥 안전하고 효율적인 병원 관리 시스템을 만들어가요!**
+
+Made with ❤️ using Spring Boot & Spring Batch
+
+</div>
