@@ -52,3 +52,24 @@ application-dev.properties
 # Logs
 logs/
 *.log
+
+# 개발 시 생성되는 임시 파일들
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# OS 생성 파일
+.DS_Store
+Thumbs.db
+
+# 의료 데이터 (보안상 중요)
+data/
+*.csv
+medical-records/
+patient-data/
+
+# 설정 파일 (민감한 정보 포함 가능)
+application-prod.properties
+application-secret.properties
